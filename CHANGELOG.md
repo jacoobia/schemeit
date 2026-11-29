@@ -1,5 +1,12 @@
 # schemeit
 
+## 1.2.2
+
+### Patch Changes
+
+- cd287dd: Include CHANGELOG.md in the published package
+- cd287dd: Drop the excess that ends up in the release, only publish dist folder contents
+
 ## 1.2.1
 
 ### Patch Changes
