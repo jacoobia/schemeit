@@ -1,6 +1,6 @@
 {
   "name": "schemeit",
-  "version": "1.2.1",
+  "version": "1.2.0",
   "description": "A simple & lightweight express-js request validator",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
@@ -29,6 +29,7 @@
     "url": "https://github.com/jacoobia/schemeit/issues"
   },
   "homepage": "https://github.com/jacoobia/schemeit#readme",
+  "packageManager": "pnpm@12.21.0",
   "devDependencies": {
     "@changesets/cli": "^3.1.0",
     "@types/express": "^5.0.6",
