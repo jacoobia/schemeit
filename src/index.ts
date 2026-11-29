@@ -82,8 +82,7 @@ const createValidator = (
     const errors: ValidationError = Object.create(null);
     const payload: Payload = extractPayload(request);
 
-    for (const key in validators) {
-      const validator = validators[key];
+    for (const [key, validator] of Object.entries(validators)) {
       const value = Object.hasOwn(payload, key) ? payload[key] : undefined;
 
       if (value === undefined) {
