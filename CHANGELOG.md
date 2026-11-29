@@ -1,5 +1,16 @@
 # schemeit
 
+## 1.2.1
+
+### Patch Changes
+
+- f59d783: Fix crash when the request is empty by validating it as an empty obj `{}`
+- 9917a6f: Fix README example to actually work lol
+- f59d783: Fix crash where there's no body or body parser by a quick nullish coalsece check at the same time as checking keys
+- f59d783: Stop prototype keys like `__proto__` and `constructor` bypassing `noExtraElements`, and stop schema fields like `toString` reading inherited values
+- 9917a6f: Removed `express` from runtime dependencies
+- 9917a6f: Only read validators from the schema object's own keys, ignoring inherited properties
+
 ## 1.2.0
 
 ### Minor Changes
