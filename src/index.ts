@@ -9,14 +9,14 @@ import {
 
 const extractPayload = (request: Request): Payload => {
   // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-  if (Object.keys(request.body).length > 0) {
+  if (Object.keys(request.body ?? {}).length > 0) {
     return request.body;
   } else if (Object.keys(request.query).length > 0) {
     return request.query;
   } else if (Object.keys(request.params).length > 0) {
     return request.params;
   } else {
-    return null;
+    return {};
   }
 };
 
@@ -79,12 +79,11 @@ const createValidator = (
   options?: ValidatorOptions
 ): RequestHandler => {
   return (request: Request, response: Response, next: NextFunction) => {
-    const errors: ValidationError = {};
+    const errors: ValidationError = Object.create(null);
     const payload: Payload = extractPayload(request);
 
-    for (const key in validators) {
-      const validator = validators[key];
-      const value = payload[key];
+    for (const [key, validator] of Object.entries(validators)) {
+      const value = Object.hasOwn(payload, key) ? payload[key] : undefined;
 
       if (value === undefined) {
         if (!validator.optional) {
@@ -97,7 +96,7 @@ const createValidator = (
 
     if (options?.noExtraElements) {
       for (const key in payload) {
-        if (!validators[key]) {
+        if (!Object.hasOwn(validators, key)) {
           errors[key] = 'Element does not exist in validator';
         }
       }

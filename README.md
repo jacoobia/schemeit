@@ -7,7 +7,7 @@ Schemeit will check individual elements against their chosen validators, ensure 
 
 ## Install
 
-```
+```sh
 npm install schemeit
 ```
 
@@ -15,11 +15,13 @@ npm install schemeit
 
 The following is a basic example usage of schemeit to build a validator middleware for an endpoint:
 
-```
-import express from "express";
+```ts
+import express, { Request, Response } from 'express';
 import createValidator, { NumberValidator, StringValidator } from 'schemeit';
 
 const app = express();
+
+app.use(express.json());
 
 const testValidator = createValidator({
   name: StringValidator(),
@@ -31,13 +33,14 @@ app.post('/test', testValidator, async (request: Request, response: Response) =>
 });
 
 app.listen(3000);
-
 ```
 
-You can also use the exported function `objectValidator` to create your own validation function with custom rules and optinally an error message like so:
+You can also use the exported function `objectValidator` to create your own validation function with custom rules and optionally an error message like so:
 
-```
-const SpecificStringValidator: ValidationFunction = objectValidator((object: unknown) => {
+```ts
+import { objectValidator, ValidatorFunction } from 'schemeit';
+
+const SpecificStringValidator: ValidatorFunction = objectValidator((object: unknown) => {
   return object === 'foo' || object === 'bar';
 }, 'Invalid type, should be foo or bar!');
 ```

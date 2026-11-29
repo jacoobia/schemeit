@@ -11,4 +11,4 @@ export type ValidatorOptions = {
 
 export type ValidatorFunction = (() => ElementValidator) & { optional: () => ElementValidator };
 export type ValidationError = Record<string, string>;
-export type Payload = Record<string, any> | null;
+export type Payload = Record<string, any>;
